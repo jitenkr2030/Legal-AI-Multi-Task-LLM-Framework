@@ -1,0 +1,122 @@
+# Legal AI Multi-Task LLM Configuration Files
+
+# Training Configuration for 7B Model
+defaults:
+  - model: base_model_config
+  - data: base_data_config
+  - training: base_training_config
+  - tokenizer: base_tokenizer_config
+
+model:
+  size: "7b"  # Model size: "7b", "13b", "70b"
+  num_specializations: 50
+  hidden_size: 4096
+  num_hidden_layers: 32
+  num_attention_heads: 32
+  intermediate_size: 11008
+  max_position_embeddings: 4096
+  hidden_dropout_prob: 0.1
+  attention_probs_dropout_prob: 0.1
+  legal_vocab_size: 100000
+  
+  # Legal AI specific settings
+  curriculum_learning: true
+  progressive_difficulty: true
+  specialization_weight: 1.0
+  task_dropout: 0.1
+
+data:
+  max_length: 2048
+  min_text_length: 50
+  max_text_length: 50000
+  num_train_samples: 100000
+  num_val_samples: 10000
+  batch_size: 32
+  num_workers: 4
+  quality_threshold: 0.7
+  legal_vocab_size: 100000
+  
+  # Data paths (modify for your environment)
+  train_path: "data/train/legal_documents.json"
+  val_path: "data/val/legal_documents.json"
+  test_path: "data/test/legal_documents.json"
+
+preprocessing:
+  remove_citations: true
+  normalize_case: true
+  clean_whitespace: true
+  preserve_structure: true
+  extract_dates: true
+  extract_parties: true
+  extract_legal_terms: true
+  
+  # Data augmentation
+  augment_paraphrasing: false
+  augment_summarization: false
+  augment_qa_pairs: true
+
+training:
+  # Basic training settings
+  batch_size: 32
+  learning_rate: 1e-4
+  max_epochs: 10
+  max_steps: 100000
+  warmup_steps: 2000
+  eval_steps: 1000
+  save_steps: 5000
+  log_steps: 100
+  
+  # Optimization settings
+  clip_max_norm: 1.0
+  weight_decay: 0.01
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_epsilon: 1e-8
+  
+  # Multi-task learning
+  curriculum_learning: true
+  progressive_difficulty: true
+  specialization_weight: 1.0
+  
+  # Checkpointing
+  resume_from_checkpoint: false
+  checkpoint_path: "checkpoints/legal_ai_7b_checkpoint.pt"
+  save_total_limit: 3
+  
+  # Evaluation
+  eval_during_training: true
+  early_stopping_patience: 3
+  early_stopping_min_delta: 0.001
+  
+  # Logging
+  use_wandb: true
+  use_tensorboard: true
+  logging_dir: "logs/legal_ai_7b"
+
+tokenizer:
+  name: "meta-llama/Llama-2-7b-hf"
+  padding_side: "right"
+  truncation_side: "right"
+  add_special_tokens: true
+  use_fast: true
+
+output_dir: "outputs/legal_ai_7b"
+save_dir: "checkpoints/legal_ai_7b"
+
+# Environment settings
+device: "auto"  # auto, cpu, cuda
+distributed: false
+num_gpus: 1
+local_rank: 0
+
+# Debug settings
+debug: false
+debug_samples: 1000
+profile: false
+
+# Hydra specific
+hydra:
+  run:
+    dir: ${output_dir}
+  job:
+    chdir: true

@@ -1,0 +1,169 @@
+# Legal AI Multi-Task LLM Requirements
+# Core dependencies for training and inference
+
+# Deep Learning Frameworks
+torch>=1.12.0
+torchvision>=0.13.0
+torchaudio>=0.12.0
+transformers>=4.20.0
+datasets>=2.0.0
+accelerate>=0.15.0
+
+# Natural Language Processing
+tokenizers>=0.13.0
+sentencepiece>=0.1.96
+spacy>=3.4.0
+nltk>=3.7
+
+# Scientific Computing
+numpy>=1.21.0
+scipy>=1.8.0
+pandas>=1.4.0
+scikit-learn>=1.1.0
+
+# Machine Learning and Evaluation
+wandb>=0.12.0
+tensorboard>=2.9.0
+mlflow>=1.25.0
+optuna>=3.0.0
+
+# Data Processing and Validation
+omegaconf>=2.1.0
+hydra-core>=1.1.0
+pyyaml>=6.0
+jsonschema>=4.0.0
+
+# HTTP and API Framework
+fastapi>=0.85.0
+uvicorn[standard]>=0.18.0
+httpx>=0.23.0
+pydantic>=1.10.0
+
+# Visualization and Plotting
+matplotlib>=3.5.0
+seaborn>=0.11.0
+plotly>=5.10.0
+
+# File and Data Handling
+h5py>=3.7.0
+pickle-mixin>=1.0.2
+pathlib2>=2.3.7
+
+# Development and Testing Tools
+pytest>=7.1.0
+pytest-cov>=3.0.0
+black>=22.0.0
+flake8>=4.0.0
+mypy>=0.950
+
+# Monitoring and Logging
+loguru>=0.6.0
+rich>=12.0.0
+
+# Security and Authentication
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+
+# Database and Caching
+redis>=4.3.0
+sqlalchemy>=1.4.0
+alembic>=1.8.0
+
+# Deployment and Containerization
+docker>=6.0.0
+kubernetes>=24.0.0
+
+# Performance and Profiling
+line_profiler>=3.5.0
+memory_profiler>=0.60.0
+psutil>=5.9.0
+
+# Text Processing and Legal NLP
+langdetect>=1.0.9
+textstat>=0.7.3
+legal-bert>=0.1.0
+
+# Cloud and Distributed Training
+boto3>=1.24.0
+google-cloud-storage>=2.7.0
+azure-storage-blob>=12.14.0
+
+# Legal Domain Specific
+courtlistener>=0.1.0
+lexis-nexis-api>=1.0.0  # Placeholder for legal database APIs
+westlaw-api>=1.0.0     # Placeholder for legal database APIs
+
+# Optional: GPU-specific optimizations
+# apex>=0.1.0  # NVIDIA Apex for mixed precision
+# fairscale>=0.4.0  # Facebook's scaling library
+# deepspeed>=0.6.0  # Microsoft's deep learning optimization library
+
+# Development dependencies
+jupyter>=1.0.0
+ipython>=7.0.0
+notebook>=6.4.0
+
+# Documentation
+sphinx>=4.5.0
+sphinx-rtd-theme>=1.0.0
+mkdocs>=1.3.0
+
+# Data validation and schemas
+cerberus>=1.3.4
+voluptuous>=0.13.1
+
+# Async and concurrent processing
+aiofiles>=0.8.0
+asyncio-mqtt>=0.10.0
+
+# Testing utilities
+factory-boy>=3.2.0
+faker>=13.0.0
+responses>=0.21.0
+
+# Code quality and formatting
+isort>=5.10.0
+pre-commit>=2.19.0
+bandit>=1.7.4
+
+# Environment and configuration
+python-dotenv>=0.19.0
+dynaconf>=3.1.0
+
+# Image processing (for legal document analysis)
+opencv-python>=4.6.0
+Pillow>=9.2.0
+pdf2image>=1.16.0
+
+# Audio processing (for depositions and recordings)
+librosa>=0.9.0
+pydub>=0.25.0
+
+# Network and API utilities
+requests>=2.28.0
+aiohttp>=3.8.0
+websockets>=10.0
+
+# Time and date handling
+python-dateutil>=2.8.0
+pytz>=2022.1
+
+# Mathematical and statistical functions
+sympy>=1.10.0
+statsmodels>=0.13.0
+
+# Legal document specific processing
+pypdf>=2.10.0  # PDF processing
+python-docx>=0.8.11  # Word document processing
+openpyxl>=3.0.10  # Excel processing
+
+# Search and information retrieval
+whoosh>=2.7.4
+elasticsearch>=8.0.0
+
+# Compliance and privacy
+cryptography>=3.4.8
+hashlib-compat>=1.0.1
+
+# Note: Some packages like legal database APIs are placeholders
+# and would need proper licensing and API keys for production use

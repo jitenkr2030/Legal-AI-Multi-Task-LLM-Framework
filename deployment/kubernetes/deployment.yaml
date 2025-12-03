@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: legal-ai-inference
+  labels:
+    app: legal-ai-llm
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: legal-ai-llm
+  template:
+    metadata:
+      labels:
+        app: legal-ai-llm
+    spec:
+      containers:
+      - name: legal-ai-container
+        image: legal-ai-llm:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: MODEL_SIZE
+          value: "7b"
+        - name: MAX_BATCH_SIZE
+          value: "32"
+        resources:
+          requests:
+            memory: "8Gi"
+            cpu: "4"
+            nvidia.com/gpu: 1
+          limits:
+            memory: "16Gi"
+            cpu: "8"
+            nvidia.com/gpu: 1
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          initialDelaySeconds: 60
+          periodSeconds: 30
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: legal-ai-service
+spec:
+  selector:
+    app: legal-ai-llm
+  ports:
+    - port: 80
+      targetPort: 8000
+  type: LoadBalancer
